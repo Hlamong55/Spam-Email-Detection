@@ -4,27 +4,13 @@ from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.metrics import accuracy_score
 
-# Sample dataset
-data = {
-    'label': ['spam','ham','spam','ham','spam','ham','spam','ham'],
-    'message': [
-        'Win money now',
-        'Hey how are you',
-        'Claim your free prize',
-        'Lets meet tomorrow',
-        'Congratulations you won a lottery',
-        'Are you coming to class',
-        'Free gift card click now',
-        'See you tonight'
-    ]
-}
+# Load dataset
+df = pd.read_csv("spam.csv", sep="\t", names=["label","message"])
 
-df = pd.DataFrame(data)
-
-# Convert spam/ham to numbers
+# Convert labels
 df['label'] = df['label'].map({'ham':0,'spam':1})
 
-# Convert text to numbers
+# Convert text to numeric
 vectorizer = CountVectorizer()
 
 X = vectorizer.fit_transform(df['message'])
