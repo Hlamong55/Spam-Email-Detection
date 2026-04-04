@@ -27,3 +27,17 @@ model.fit(X_train,y_train)
 pred = model.predict(X_test)
 
 print("Accuracy:", accuracy_score(y_test,pred))
+
+
+
+# Take user input
+msg = input("Enter a message: ")
+
+msg_vec = vectorizer.transform([msg])
+
+prediction = model.predict(msg_vec)
+
+if prediction[0] == 1:
+    print("Prediction: Spam")
+else:
+    print("Prediction: Not Spam")
